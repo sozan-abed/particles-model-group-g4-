@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4-Group Bridge Building: Materials, Substances & Particles</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@600;700;800&display=swap');
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #070d0d;
+            color: #f8fafc;
+            user-select: none;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        .font-game {
+            font-family: 'Fredoka One', cursive;
+        }
+
+        /* Omani Theme Top Accent Strip */
+        .oman-flag-strip {
+            background: linear-gradient(90deg, #d97706 0%, #dc2626 33.3%, #ffffff 33.3%, #ffffff 66.6%, #16a34a 66.6%, #16a34a 100%);
+        }
+
+        .option-btn {
+            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+            white-space: normal;
+        }
+
+        .option-btn:hover {
+            background-color: #1e293b;
+            border-color: #fbbf24;
+        }
+
+        .option-btn:active {
+            background-color: #334155;
+            transform: scale(0.99);
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        .shake-element {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        @keyframes floatStar {
+            0% { transform: translateY(8px) scale(0.85); opacity: 0; }
+            25% { opacity: 1; transform: translateY(0px) scale(1.03); }
+            85% { opacity: 1; transform: translateY(-2px) scale(1); }
+            100% { transform: translateY(-8px) scale(0.96); opacity: 0; }
+        }
+
+        .animate-star {
+            animation: floatStar 1.1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .bridge-progress-bar {
+            transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        select.level-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fbbf24' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 0.45rem center;
+            background-size: 0.9em;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 min-h-screen w-full text-slate-100 flex flex-col relative">
+
+<div class="min-h-screen w-full flex flex-col p-2 sm:p-3 relative z-10 bg-slate-950/60">
+    <!-- Top Header with Global Controls -->
+    <header class="flex flex-wrap justify-between items-center gap-2 bg-slate-900/95 border-2 border-amber-400/70 rounded-2xl px-3.5 py-2 mb-2.5 shadow-[0_0_20px_rgba(251,191,36,0.25)] backdrop-blur-md shrink-0 relative">
+        <div class="absolute top-0 left-0 right-0 h-1.5 oman-flag-strip rounded-t-2xl"></div>
+
+        <div class="flex items-center space-x-3 pt-0.5">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-red-600 via-emerald-600 to-amber-400 flex items-center justify-center text-white shadow-lg text-2xl border border-amber-300 shrink-0">
+                🌉
+            </div>
+            <div>
+                <h1 class="text-lg sm:text-xl md:text-2xl font-game text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-amber-300 to-emerald-400 tracking-wide flex items-center gap-2 leading-tight">
+                    THE PARTICLE MODEL OF MATTER BRIDGE CHALLENGE 🇴🇲
+                </h1>
+                <p class="text-xs sm:text-sm md:text-base text-amber-300 font-extrabold leading-snug">
+                    Solids, Liquids & Moving Particles • Short answers • Big writing!
+                </p>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 pt-0.5">
+            <!-- Global Level Set Buttons -->
+            <div class="flex items-center bg-slate-950/90 border border-slate-700 rounded-xl p-1 gap-1">
+                <span class="text-xs font-extrabold text-slate-300 px-1.5 uppercase">All Levels:</span>
+                <button onclick="setAllLevels('easy')" class="bg-emerald-600/30 hover:bg-emerald-600/60 text-emerald-200 border border-emerald-500/60 text-xs sm:text-sm font-extrabold px-2.5 py-1 rounded-lg transition">Easy</button>
+                <button onclick="setAllLevels('medium')" class="bg-amber-500/30 hover:bg-amber-500/60 text-amber-200 border border-amber-500/60 text-xs sm:text-sm font-extrabold px-2.5 py-1 rounded-lg transition">Medium</button>
+                <button onclick="setAllLevels('hard')" class="bg-red-600/30 hover:bg-red-600/60 text-red-200 border border-red-500/60 text-xs sm:text-sm font-extrabold px-2.5 py-1 rounded-lg transition">Hard</button>
+            </div>
+
+            <button onclick="showLeaderboardModal()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-game py-2 px-3.5 rounded-xl text-sm md:text-base flex items-center gap-1.5 shadow-lg transition active:scale-95 border border-amber-200">
+                <i class="fa-solid fa-trophy"></i> <span>Winners</span>
+            </button>
+            <button onclick="resetAllGames()" class="bg-gradient-to-r from-red-600 via-emerald-600 to-amber-500 hover:brightness-110 text-white font-game py-2 px-3.5 rounded-xl text-sm md:text-base flex items-center gap-1.5 shadow-lg transition active:scale-95 border border-amber-300">
+                <i class="fa-solid fa-rotate-right"></i> <span>Restart</span>
+            </button>
+            <button onclick="toggleAudio()" id="mute-btn" aria-label="Toggle Sound" class="bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 font-bold p-2.5 rounded-xl transition shadow-md">
+                <i class="fa-solid fa-volume-high text-base"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- 4-Group Vertical Stacked Rows -->
+    <main class="flex flex-col gap-2.5 flex-1 justify-between">
+
+        <!-- GROUP 1 (Red) -->
+        <div id="group-1" class="bg-slate-900/95 border-2 border-red-500/80 rounded-2xl px-3 py-2 flex flex-col md:flex-row items-stretch md:items-center gap-3 relative shadow-xl flex-1 min-h-[144px]">
+            <div class="w-full md:w-64 lg:w-72 shrink-0 flex flex-col justify-between bg-slate-950/90 border border-red-500/50 rounded-xl px-3 py-2 gap-1.5">
+                <div class="flex justify-between items-center gap-1">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-lg bg-red-600 border border-red-400 flex items-center justify-center text-white shadow text-base font-black shrink-0">1</div>
+                        <div>
+                            <h2 class="font-game text-lg lg:text-xl text-red-300 leading-tight">Group 1</h2>
+                            <select id="level-select-1" onchange="changeGroupLevel(1, this.value)" aria-label="Group 1 Level"
+                                    class="level-select mt-0.5 bg-slate-900 text-amber-300 border border-red-500/60 rounded-md text-xs font-extrabold pl-2 pr-6 py-0.5 cursor-pointer focus:outline-none focus:border-amber-400">
+                                <option value="easy">⭐ Level 1: Easy</option>
+                                <option value="medium">⭐⭐ Level 2: Medium</option>
+                                <option value="hard">⭐⭐⭐ Level 3: Hard</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <span id="rank-badge-1" class="hidden text-xs font-game bg-red-600/40 text-red-200 border border-red-400 px-2 py-0.5 rounded-full"></span>
+                        <div class="bg-slate-900 border-2 border-amber-400 px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                            <i class="fa-solid fa-star text-amber-400 text-xs"></i>
+                            <span id="score-1" class="font-game text-base lg:text-lg text-amber-300">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <div class="flex justify-between items-center text-xs font-black text-slate-200">
+                        <span class="flex items-center gap-1.5 text-red-300"><i class="fa-solid fa-bridge"></i> Bridge</span>
+                        <span id="bridge-status-1" class="text-amber-300 font-game text-xs">0% Built</span>
+                    </div>
+                    <div class="w-full bg-slate-800 h-5 rounded-full p-0.5 relative border border-slate-700">
+                        <div id="bridge-bar-1" class="bg-gradient-to-r from-red-600 via-amber-500 to-emerald-500 h-full rounded-full w-0 bridge-progress-bar flex items-center justify-end pr-2 text-xs font-black text-slate-950"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-1" class="flex-1 flex flex-col lg:flex-row items-stretch lg:items-center gap-2.5 min-w-0"></div>
+            <div id="feedback-1" class="absolute inset-0 pointer-events-none flex items-center justify-center z-30 p-2"></div>
+        </div>
+
+        <!-- GROUP 2 (Emerald) -->
+        <div id="group-2" class="bg-slate-900/95 border-2 border-emerald-500/80 rounded-2xl px-3 py-2 flex flex-col md:flex-row items-stretch md:items-center gap-3 relative shadow-xl flex-1 min-h-[144px]">
+            <div class="w-full md:w-64 lg:w-72 shrink-0 flex flex-col justify-between bg-slate-950/90 border border-emerald-500/50 rounded-xl px-3 py-2 gap-1.5">
+                <div class="flex justify-between items-center gap-1">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-lg bg-emerald-600 border border-emerald-400 flex items-center justify-center text-white shadow text-base font-black shrink-0">2</div>
+                        <div>
+                            <h2 class="font-game text-lg lg:text-xl text-emerald-300 leading-tight">Group 2</h2>
+                            <select id="level-select-2" onchange="changeGroupLevel(2, this.value)" aria-label="Group 2 Level"
+                                    class="level-select mt-0.5 bg-slate-900 text-amber-300 border border-emerald-500/60 rounded-md text-xs font-extrabold pl-2 pr-6 py-0.5 cursor-pointer focus:outline-none focus:border-amber-400">
+                                <option value="easy">⭐ Level 1: Easy</option>
+                                <option value="medium" selected>⭐⭐ Level 2: Medium</option>
+                                <option value="hard">⭐⭐⭐ Level 3: Hard</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <span id="rank-badge-2" class="hidden text-xs font-game bg-emerald-600/40 text-emerald-200 border border-emerald-400 px-2 py-0.5 rounded-full"></span>
+                        <div class="bg-slate-900 border-2 border-amber-400 px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                            <i class="fa-solid fa-star text-amber-400 text-xs"></i>
+                            <span id="score-2" class="font-game text-base lg:text-lg text-amber-300">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <div class="flex justify-between items-center text-xs font-black text-slate-200">
+                        <span class="flex items-center gap-1.5 text-emerald-300"><i class="fa-solid fa-bridge"></i> Bridge</span>
+                        <span id="bridge-status-2" class="text-amber-300 font-game text-xs">0% Built</span>
+                    </div>
+                    <div class="w-full bg-slate-800 h-5 rounded-full p-0.5 relative border border-slate-700">
+                        <div id="bridge-bar-2" class="bg-gradient-to-r from-red-600 via-amber-500 to-emerald-500 h-full rounded-full w-0 bridge-progress-bar flex items-center justify-end pr-2 text-xs font-black text-slate-950"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-2" class="flex-1 flex flex-col lg:flex-row items-stretch lg:items-center gap-2.5 min-w-0"></div>
+            <div id="feedback-2" class="absolute inset-0 pointer-events-none flex items-center justify-center z-30 p-2"></div>
+        </div>
+
+        <!-- GROUP 3 (Slate/White) -->
+        <div id="group-3" class="bg-slate-900/95 border-2 border-slate-300/80 rounded-2xl px-3 py-2 flex flex-col md:flex-row items-stretch md:items-center gap-3 relative shadow-xl flex-1 min-h-[144px]">
+            <div class="w-full md:w-64 lg:w-72 shrink-0 flex flex-col justify-between bg-slate-950/90 border border-slate-400/50 rounded-xl px-3 py-2 gap-1.5">
+                <div class="flex justify-between items-center gap-1">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-lg bg-slate-200 border border-white flex items-center justify-center text-slate-950 shadow text-base font-black shrink-0">3</div>
+                        <div>
+                            <h2 class="font-game text-lg lg:text-xl text-slate-100 leading-tight">Group 3</h2>
+                            <select id="level-select-3" onchange="changeGroupLevel(3, this.value)" aria-label="Group 3 Level"
+                                    class="level-select mt-0.5 bg-slate-900 text-amber-300 border border-slate-400/60 rounded-md text-xs font-extrabold pl-2 pr-6 py-0.5 cursor-pointer focus:outline-none focus:border-amber-400">
+                                <option value="easy">⭐ Level 1: Easy</option>
+                                <option value="medium" selected>⭐⭐ Level 2: Medium</option>
+                                <option value="hard">⭐⭐⭐ Level 3: Hard</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <span id="rank-badge-3" class="hidden text-xs font-game bg-slate-100/20 text-slate-100 border border-slate-300 px-2 py-0.5 rounded-full"></span>
+                        <div class="bg-slate-900 border-2 border-amber-400 px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                            <i class="fa-solid fa-star text-amber-400 text-xs"></i>
+                            <span id="score-3" class="font-game text-base lg:text-lg text-amber-300">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <div class="flex justify-between items-center text-xs font-black text-slate-200">
+                        <span class="flex items-center gap-1.5 text-slate-200"><i class="fa-solid fa-bridge"></i> Bridge</span>
+                        <span id="bridge-status-3" class="text-amber-300 font-game text-xs">0% Built</span>
+                    </div>
+                    <div class="w-full bg-slate-800 h-5 rounded-full p-0.5 relative border border-slate-700">
+                        <div id="bridge-bar-3" class="bg-gradient-to-r from-red-600 via-amber-500 to-emerald-500 h-full rounded-full w-0 bridge-progress-bar flex items-center justify-end pr-2 text-xs font-black text-slate-950"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-3" class="flex-1 flex flex-col lg:flex-row items-stretch lg:items-center gap-2.5 min-w-0"></div>
+            <div id="feedback-3" class="absolute inset-0 pointer-events-none flex items-center justify-center z-30 p-2"></div>
+        </div>
+
+        <!-- GROUP 4 (Amber/Gold) -->
+        <div id="group-4" class="bg-slate-900/95 border-2 border-amber-400/80 rounded-2xl px-3 py-2 flex flex-col md:flex-row items-stretch md:items-center gap-3 relative shadow-xl flex-1 min-h-[144px]">
+            <div class="w-full md:w-64 lg:w-72 shrink-0 flex flex-col justify-between bg-slate-950/90 border border-amber-400/50 rounded-xl px-3 py-2 gap-1.5">
+                <div class="flex justify-between items-center gap-1">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-lg bg-amber-500 border border-amber-300 flex items-center justify-center text-slate-950 shadow text-base font-black shrink-0">4</div>
+                        <div>
+                            <h2 class="font-game text-lg lg:text-xl text-amber-300 leading-tight">Group 4</h2>
+                            <select id="level-select-4" onchange="changeGroupLevel(4, this.value)" aria-label="Group 4 Level"
+                                    class="level-select mt-0.5 bg-slate-900 text-amber-300 border border-amber-400/60 rounded-md text-xs font-extrabold pl-2 pr-6 py-0.5 cursor-pointer focus:outline-none focus:border-amber-400">
+                                <option value="easy">⭐ Level 1: Easy</option>
+                                <option value="medium">⭐⭐ Level 2: Medium</option>
+                                <option value="hard" selected>⭐⭐⭐ Level 3: Hard</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <span id="rank-badge-4" class="hidden text-xs font-game bg-amber-500/30 text-amber-200 border border-amber-400 px-2 py-0.5 rounded-full"></span>
+                        <div class="bg-slate-900 border-2 border-amber-400 px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                            <i class="fa-solid fa-star text-amber-400 text-xs"></i>
+                            <span id="score-4" class="font-game text-base lg:text-lg text-amber-300">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <div class="flex justify-between items-center text-xs font-black text-slate-200">
+                        <span class="flex items-center gap-1.5 text-amber-300"><i class="fa-solid fa-bridge"></i> Bridge</span>
+                        <span id="bridge-status-4" class="text-amber-300 font-game text-xs">0% Built</span>
+                    </div>
+                    <div class="w-full bg-slate-800 h-5 rounded-full p-0.5 relative border border-slate-700">
+                        <div id="bridge-bar-4" class="bg-gradient-to-r from-red-600 via-amber-500 to-emerald-500 h-full rounded-full w-0 bridge-progress-bar flex items-center justify-end pr-2 text-xs font-black text-slate-950"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-4" class="flex-1 flex flex-col lg:flex-row items-stretch lg:items-center gap-2.5 min-w-0"></div>
+            <div id="feedback-4" class="absolute inset-0 pointer-events-none flex items-center justify-center z-30 p-2"></div>
+        </div>
+
+    </main>
+</div>
+
+<!-- WINNERS LEADERBOARD MODAL -->
+<div id="leaderboard-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 flex items-center justify-center hidden p-4 overflow-y-auto">
+    <div class="bg-slate-900 border-2 border-amber-400 rounded-2xl max-w-lg w-full p-5 shadow-2xl relative text-center my-auto">
+        <div class="absolute top-0 left-0 right-0 h-1.5 oman-flag-strip rounded-t-2xl"></div>
+        <button onclick="closeLeaderboardModal()" aria-label="Close Winners Window" class="absolute top-3 right-3 text-slate-300 hover:text-white text-xl p-1">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="text-4xl mb-1 animate-bounce">🌉 🇴🇲</div>
+        <h2 class="font-game text-2xl text-amber-300 tracking-wide">BRIDGE BUILDING WINNERS</h2>
+        <p class="text-sm text-slate-200 font-bold mb-4">Group Scores & Bridge Results</p>
+
+        <div id="podium-list" class="space-y-2.5 mb-4"></div>
+
+        <div class="bg-slate-950/90 border border-slate-700 p-3 rounded-xl text-left text-sm text-slate-200 mb-4">
+            <span class="font-bold text-amber-400"><i class="fa-solid fa-clipboard-check mr-1"></i> Class Result:</span>
+            <p id="teacher-note" class="mt-1 text-slate-100 font-bold leading-snug">Bridges built by answering science questions right!</p>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3">
+            <button onclick="closeLeaderboardModal()" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 font-bold px-5 py-2.5 rounded-xl text-sm">
+                Close
+            </button>
+            <button onclick="resetAllGames(); closeLeaderboardModal();" class="bg-gradient-to-r from-red-600 via-emerald-600 to-amber-500 text-white font-game px-5 py-2.5 rounded-xl text-sm shadow-lg hover:brightness-110">
+                Play Again
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Web Audio API Sound Effects Setup with safe fallback error handling
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    function initAudio() {
+        try {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    audioCtx = new AudioContextClass();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(function () {});
+            }
+        } catch (err) {
+            // Audio unavailable in restricted environment
+        }
+    }
+
+    function toggleAudio() {
+        soundEnabled = !soundEnabled;
+        const muteBtn = document.getElementById('mute-btn');
+        if (muteBtn) {
+            muteBtn.innerHTML = soundEnabled
+                ? '<i class="fa-solid fa-volume-high text-base"></i>'
+                : '<i class="fa-solid fa-volume-xmark text-base text-red-400"></i>';
+        }
+    }
+
+    function playBuildSound() {
+        if (!soundEnabled) return;
+        initAudio();
+        if (!audioCtx) return;
+        try {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(300, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(600, audioCtx.currentTime + 0.3);
+            gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.3);
+        } catch (err) {}
+    }
+
+    function playClapSound() {
+        if (!soundEnabled) return;
+        initAudio();
+        if (!audioCtx) return;
+        try {
+            const duration = 0.8;
+            const bufferSize = audioCtx.sampleRate * duration;
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+            const noise = audioCtx.createBufferSource();
+            noise.buffer = buffer;
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.value = 1200;
+
+            const gain = audioCtx.createGain();
+            gain.gain.setValueAtTime(0.01, audioCtx.currentTime);
+            for (let t = 0; t < 0.7; t += 0.08) {
+                gain.gain.setValueAtTime(0.4, audioCtx.currentTime + t);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + t + 0.04);
+            }
+
+            noise.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioCtx.destination);
+            noise.start();
+            noise.stop(audioCtx.currentTime + duration);
+        } catch (err) {}
+    }
+
+    function playSadSound() {
+        if (!soundEnabled) return;
+        initAudio();
+        if (!audioCtx) return;
+        try {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(200, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(90, audioCtx.currentTime + 0.45);
+            gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.45);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.45);
+        } catch (err) {}
+    }
+
+    function triggerConfetti(options) {
+        try {
+            if (typeof confetti === 'function') {
+                confetti(options);
+            }
+        } catch (err) {}
+    }
+
+    /**
+     * Grade 4 Science Question Bank: "The particle model of matter" (Pages 51-52)
+     * Covers strictly the science text (no activity questions):
+     * - Particle model describing solids, liquids, and gases
+     * - Spaces between particles & constant movement of particles
+     * - Solids (packed tightly, regular pattern, very small spaces, fixed position)
+     * - Liquids (close together, not regular pattern, bigger spaces, slide past & change places)
+     */
+    const lessonQuestionBank = {
+        1: {
+            easy: [
+                {
+                    question: "What does the particle model describe?",
+                    options: [
+                        "Solids, liquids, gases",
+                        "Only rocks and sand",
+                        "Only school desks",
+                        "Only weather"
+                    ],
+                    answer: 0,
+                    hint: "It describes differences between solids, liquids and gases."
+                },
+                {
+                    question: "Are particles ever completely still?",
+                    options: [
+                        "Yes, in cold water",
+                        "No, always moving",
+                        "Yes, in glass jars",
+                        "Only at night"
+                    ],
+                    answer: 1,
+                    hint: "Particles are always moving, even though we cannot see them."
+                },
+                {
+                    question: "What is between all particles?",
+                    options: [
+                        "Tiny wires",
+                        "Glue drops",
+                        "Spaces",
+                        "Wood bits"
+                    ],
+                    answer: 2,
+                    hint: "The particles have spaces between them."
+                }
+            ],
+            medium: [
+                {
+                    question: "What decides if matter is solid, liquid, or gas?",
+                    options: [
+                        "Color of the jar",
+                        "Size of the beaker",
+                        "Shape of the cup",
+                        "Amount of movement"
+                    ],
+                    answer: 3,
+                    hint: "The amount of movement of particles decides solid, liquid, or gas."
+                },
+                {
+                    question: "What happens when spaces between particles are small?",
+                    options: [
+                        "Held close together",
+                        "They disappear",
+                        "They turn into gas",
+                        "They stop moving"
+                    ],
+                    answer: 0,
+                    hint: "When spaces are small, particles are held close together."
+                },
+                {
+                    question: "Can we see particles moving with our eyes?",
+                    options: [
+                        "Yes, easily",
+                        "No, too small",
+                        "Only in solids",
+                        "Only in air"
+                    ],
+                    answer: 1,
+                    hint: "Particles are always moving, even though we can't see them move."
+                }
+            ],
+            hard: [
+                {
+                    question: "Why do scientists use the particle model?",
+                    options: [
+                        "Particles are huge",
+                        "Water is always hot",
+                        "Particles are very small",
+                        "Matter never moves"
+                    ],
+                    answer: 2,
+                    hint: "Because most particles are very small, scientists use a model."
+                },
+                {
+                    question: "What does the particle model explain?",
+                    options: [
+                        "How glass is cooled",
+                        "How desks are built",
+                        "How dust is swept",
+                        "How particles form substances"
+                    ],
+                    answer: 3,
+                    hint: "Scientists use a model to explain how particles form substances."
+                },
+                {
+                    question: "Which 3 states of substances does the model compare?",
+                    options: [
+                        "Solids, liquids, gases",
+                        "Wood, metal, plastic",
+                        "Sand, salt, dust",
+                        "Hot, warm, cold"
+                    ],
+                    answer: 0,
+                    hint: "The particle model describes differences between solids, liquids and gases."
+                }
+            ]
+        },
+        2: {
+            easy: [
+                {
+                    question: "How are particles packed in a solid?",
+                    options: [
+                        "Far apart",
+                        "Tightly together",
+                        "Floating freely",
+                        "Not touching"
+                    ],
+                    answer: 1,
+                    hint: "In solids, particles are packed tightly together."
+                },
+                {
+                    question: "Do solid particles form a regular pattern?",
+                    options: [
+                        "Never",
+                        "Only in water",
+                        "Yes, regular pattern",
+                        "Only when heated"
+                    ],
+                    answer: 2,
+                    hint: "Solid particles are packed tightly in a regular pattern."
+                },
+                {
+                    question: "How big are the spaces in a solid?",
+                    options: [
+                        "Huge gaps",
+                        "Very wide",
+                        "No spaces at all",
+                        "Very small"
+                    ],
+                    answer: 3,
+                    hint: "The spaces between solid particles are very small."
+                }
+            ],
+            medium: [
+                {
+                    question: "Where are particles in a solid?",
+                    options: [
+                        "In a fixed position",
+                        "Sliding past each other",
+                        "Changing places fast",
+                        "Flying around"
+                    ],
+                    answer: 0,
+                    hint: "Solid particles cannot move around much and are in a fixed position."
+                },
+                {
+                    question: "Can solid particles move around very much?",
+                    options: [
+                        "Yes, very far",
+                        "No, fixed position",
+                        "Yes, they swap places",
+                        "Yes, like gas"
+                    ],
+                    answer: 1,
+                    hint: "Small spaces mean solid particles cannot move around very much."
+                },
+                {
+                    question: "Which has the same space between each particle?",
+                    options: [
+                        "Only gases",
+                        "Only liquids",
+                        "A solid",
+                        "Nothing"
+                    ],
+                    answer: 2,
+                    hint: "Solids have a regular pattern with the same space between particles."
+                }
+            ],
+            hard: [
+                {
+                    question: "Why can solid particles NOT move around much?",
+                    options: [
+                        "Spaces are huge",
+                        "No pattern exists",
+                        "They are liquids",
+                        "Spaces are very small"
+                    ],
+                    answer: 3,
+                    hint: "Very small spaces mean particles cannot move around very much."
+                },
+                {
+                    question: "How are spaces between solid particles arranged?",
+                    options: [
+                        "Same amount of space",
+                        "Random big gaps",
+                        "Different every row",
+                        "Wide open spaces"
+                    ],
+                    answer: 0,
+                    hint: "In solids, there is the same amount of space between each particle."
+                },
+                {
+                    question: "What keeps solid particles held close together?",
+                    options: [
+                        "Huge gaps",
+                        "Small spaces",
+                        "Fast sliding",
+                        "Changing places"
+                    ],
+                    answer: 1,
+                    hint: "When the spaces between the particles are small, they are held close together."
+                }
+            ]
+        },
+        3: {
+            easy: [
+                {
+                    question: "Are liquid particles in a regular pattern?",
+                    options: [
+                        "Yes, neat rows",
+                        "Yes, fixed squares",
+                        "No, not regular",
+                        "Yes, always still"
+                    ],
+                    answer: 2,
+                    hint: "In liquids, particles are not packed in a regular pattern."
+                },
+                {
+                    question: "Are liquid particles close together?",
+                    options: [
+                        "No, miles apart",
+                        "No, never near",
+                        "Only at the top",
+                        "Yes, close together"
+                    ],
+                    answer: 3,
+                    hint: "In liquids, the particles are also close together."
+                },
+                {
+                    question: "Which has bigger spaces between particles?",
+                    options: [
+                        "A liquid",
+                        "A solid",
+                        "Neither one",
+                        "Both are the same"
+                    ],
+                    answer: 0,
+                    hint: "In liquids, there are bigger spaces between the particles than in solids."
+                }
+            ],
+            medium: [
+                {
+                    question: "How do spaces in liquids compare to solids?",
+                    options: [
+                        "Smaller spaces",
+                        "Bigger spaces",
+                        "Zero spaces",
+                        "Same tiny spaces"
+                    ],
+                    answer: 1,
+                    hint: "In liquids, there are bigger spaces between the particles."
+                },
+                {
+                    question: "What can liquid particles do past one another?",
+                    options: [
+                        "Freeze solid",
+                        "Stay fixed",
+                        "Slide past",
+                        "Turn to rock"
+                    ],
+                    answer: 2,
+                    hint: "Bigger spaces allow liquid particles to slide past one another."
+                },
+                {
+                    question: "Can liquid particles change places?",
+                    options: [
+                        "Never",
+                        "Only in solids",
+                        "Only when frozen",
+                        "Yes, change places"
+                    ],
+                    answer: 3,
+                    hint: "Liquid particles slide past one another and change places."
+                }
+            ],
+            hard: [
+                {
+                    question: "What allows liquid particles to change places?",
+                    options: [
+                        "Bigger spaces",
+                        "Tight regular rows",
+                        "Fixed positions",
+                        "Zero movement"
+                    ],
+                    answer: 0,
+                    hint: "Bigger spaces between particles allow them to slide and change places."
+                },
+                {
+                    question: "Are liquid particles packed in a regular pattern?",
+                    options: [
+                        "Yes, like solids",
+                        "No, not regular",
+                        "Yes, in fixed rows",
+                        "Only when cold"
+                    ],
+                    answer: 1,
+                    hint: "In liquids, particles are close together, but not in a regular pattern."
+                },
+                {
+                    question: "What do liquid particles do because of bigger spaces?",
+                    options: [
+                        "Stay in one spot",
+                        "Stop all movement",
+                        "Slide & change places",
+                        "Form neat squares"
+                    ],
+                    answer: 2,
+                    hint: "Bigger spaces allow liquid particles to slide past one another and change places."
+                }
+            ]
+        },
+        4: {
+            easy: [
+                {
+                    question: "Which has particles packed tightly together?",
+                    options: [
+                        "A liquid",
+                        "A gas",
+                        "Air",
+                        "A solid"
+                    ],
+                    answer: 3,
+                    hint: "In a solid, the particles are packed tightly together."
+                },
+                {
+                    question: "Which has particles NOT in a regular pattern?",
+                    options: [
+                        "A liquid",
+                        "A solid",
+                        "A metal block",
+                        "A wooden cube"
+                    ],
+                    answer: 0,
+                    hint: "In a liquid, the particles are not packed in a regular pattern."
+                },
+                {
+                    question: "Do particles in solids and liquids have spaces?",
+                    options: [
+                        "No spaces",
+                        "Yes, spaces between",
+                        "Only in liquids",
+                        "Only in solids"
+                    ],
+                    answer: 1,
+                    hint: "The particles have spaces between them."
+                }
+            ],
+            medium: [
+                {
+                    question: "Which has particles in a fixed position?",
+                    options: [
+                        "A liquid",
+                        "A gas",
+                        "A solid",
+                        "Water"
+                    ],
+                    answer: 2,
+                    hint: "In solids, particles cannot move around much and are in a fixed position."
+                },
+                {
+                    question: "Which has particles that slide past each other?",
+                    options: [
+                        "Only solids",
+                        "A wooden desk",
+                        "A metal bar",
+                        "A liquid"
+                    ],
+                    answer: 3,
+                    hint: "In liquids, particles slide past one another and change places."
+                },
+                {
+                    question: "What decides if a substance is solid, liquid, or gas?",
+                    options: [
+                        "Particle movement",
+                        "Container shape",
+                        "Substance color",
+                        "Room size"
+                    ],
+                    answer: 0,
+                    hint: "The amount of movement of the particles decides whether it is solid, liquid or gas."
+                }
+            ],
+            hard: [
+                {
+                    question: "How are solid and liquid patterns different?",
+                    options: [
+                        "Liquids are regular",
+                        "Solids are regular",
+                        "Both are random",
+                        "Neither has spaces"
+                    ],
+                    answer: 1,
+                    hint: "Solids have a regular pattern; liquids are not in a regular pattern."
+                },
+                {
+                    question: "Why do solid particles stay in a fixed position?",
+                    options: [
+                        "Spaces are huge",
+                        "They are liquids",
+                        "Spaces are very small",
+                        "They have no pattern"
+                    ],
+                    answer: 2,
+                    hint: "Very small spaces mean solid particles cannot move around very much."
+                },
+                {
+                    question: "How are liquid particles like solid particles?",
+                    options: [
+                        "Both are fixed",
+                        "Both have neat rows",
+                        "Both are frozen",
+                        "Both are close together"
+                    ],
+                    answer: 3,
+                    hint: "In liquids, the particles are also close together, just like in solids."
+                }
+            ]
+        }
+    };
+
+    // State Tracker for All 4 Groups (includes shuffled option order per question)
+    const gameState = {
+        1: { level: 'easy', index: 0, score: 0, bridgeProgress: 0, correctCount: 0, wrongCount: 0, finishTime: null, currentShuffled: null },
+        2: { level: 'medium', index: 0, score: 0, bridgeProgress: 0, correctCount: 0, wrongCount: 0, finishTime: null, currentShuffled: null },
+        3: { level: 'medium', index: 0, score: 0, bridgeProgress: 0, correctCount: 0, wrongCount: 0, finishTime: null, currentShuffled: null },
+        4: { level: 'hard', index: 0, score: 0, bridgeProgress: 0, correctCount: 0, wrongCount: 0, finishTime: null, currentShuffled: null }
+    };
+
+    let finishOrder = [];
+
+    // Randomizes answer positions (A, B, C, D) on every question while guaranteeing no consecutive same letter
+    function buildRandomizedQuestion(groupId, qData) {
+        const items = qData.options.map((text, idx) => ({
+            text: text,
+            isCorrect: idx === qData.answer
+        }));
+
+        for (let i = items.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const temp = items[i];
+            items[i] = items[j];
+            items[j] = temp;
+        }
+
+        let correctIdx = items.findIndex(item => item.isCorrect);
+        const lastAnswerIdx = gameState[groupId].lastAnswerIdx;
+
+        // Avoid repeating the exact same letter (A/B/C/D) twice in a row for the same group
+        if (lastAnswerIdx !== undefined && correctIdx === lastAnswerIdx) {
+            const altIdx = (correctIdx + 1 + Math.floor(Math.random() * 3)) % 4;
+            const swap = items[correctIdx];
+            items[correctIdx] = items[altIdx];
+            items[altIdx] = swap;
+            correctIdx = altIdx;
+        }
+
+        gameState[groupId].lastAnswerIdx = correctIdx;
+
+        return {
+            question: qData.question,
+            options: items.map(item => item.text),
+            answer: correctIdx,
+            hint: qData.hint
+        };
+    }
+
+    function changeGroupLevel(groupId, newLevel) {
+        if (!gameState[groupId]) return;
+        gameState[groupId].level = newLevel;
+        restartGroup(groupId);
+    }
+
+    function setAllLevels(newLevel) {
+        finishOrder = [];
+        for (let i = 1; i <= 4; i++) {
+            gameState[i].level = newLevel;
+            const selectEl = document.getElementById(`level-select-${i}`);
+            if (selectEl) selectEl.value = newLevel;
+            restartGroup(i);
+        }
+    }
+
+    function getLevelLabel(level) {
+        if (level === 'easy') return 'Level 1: Easy';
+        if (level === 'medium') return 'Level 2: Medium';
+        return 'Level 3: Hard';
+    }
+
+    function renderQuestion(groupId) {
+        try {
+            const group = gameState[groupId];
+            const questions = lessonQuestionBank[groupId][group.level];
+            const container = document.getElementById(`content-${groupId}`);
+
+            if (!container || !group || !questions) return;
+
+            const bridgeBar = document.getElementById(`bridge-bar-${groupId}`);
+            const bridgeStatus = document.getElementById(`bridge-status-${groupId}`);
+            const percent = Math.round((group.bridgeProgress / 3) * 100);
+
+            if (bridgeBar) {
+                bridgeBar.style.width = `${percent}%`;
+                bridgeBar.innerText = percent > 0 ? `${percent}%` : '';
+            }
+            if (bridgeStatus) {
+                bridgeStatus.innerText = percent === 100 ? '100% BUILT! 🌉' : `${percent}% Built`;
+            }
+
+            if (group.index >= questions.length) {
+                let rankText = '';
+                const pos = finishOrder.indexOf(groupId) + 1;
+                if (pos === 1) rankText = '1st Place 🥇';
+                else if (pos === 2) rankText = '2nd Place 🥈';
+                else if (pos === 3) rankText = '3rd Place 🥉';
+                else if (pos > 0) rankText = `${pos}th Place 🏁`;
+                else rankText = 'Done 🏁';
+
+                container.innerHTML = `
+                    <div class="w-full flex flex-wrap items-center justify-between gap-3 bg-slate-950/90 border-2 border-amber-400/60 rounded-xl px-4 py-2.5">
+                        <div class="flex items-center gap-3">
+                            <span class="text-3xl lg:text-4xl animate-bounce">🌉</span>
+                            <div>
+                                <h3 class="font-game text-xl lg:text-2xl text-amber-300 leading-tight">BRIDGE COMPLETE! 🌉 🇴🇲</h3>
+                                <p class="text-sm sm:text-base lg:text-lg text-slate-100 font-black">
+                                    <span class="text-xs uppercase bg-slate-800 border border-slate-600 px-2 py-0.5 rounded mr-1.5 text-amber-300">${getLevelLabel(group.level)}</span>
+                                    Score: <span class="text-amber-400 text-lg lg:text-xl">${group.score} Stars</span> (${group.correctCount}/3 Right)
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <div class="bg-amber-400/20 border-2 border-amber-400 px-3.5 py-1 rounded-full">
+                                <span class="font-game text-base lg:text-xl text-amber-300">${rankText}</span>
+                            </div>
+                            <button onclick="restartGroup(${groupId})" class="bg-slate-800 hover:bg-slate-700 text-sm lg:text-base px-3.5 py-2 rounded-xl border border-slate-500 text-slate-100 font-extrabold shadow-md">Play Again</button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const rawQ = questions[group.index];
+            if (!group.currentShuffled || group.currentShuffled.sourceIndex !== group.index || group.currentShuffled.level !== group.level) {
+                const randomized = buildRandomizedQuestion(groupId, rawQ);
+                group.currentShuffled = {
+                    sourceIndex: group.index,
+                    level: group.level,
+                    data: randomized
+                };
+            }
+            const qData = group.currentShuffled.data;
+
+            let optionsHTML = '';
+            qData.options.forEach((opt, idx) => {
+                optionsHTML += `
+                    <button onclick="checkAnswer(${groupId}, ${idx})" 
+                            class="option-btn w-full h-full text-left bg-slate-950/95 hover:bg-slate-800 border-2 border-slate-600 hover:border-amber-400 px-3.5 py-2.5 rounded-xl text-base sm:text-lg lg:text-xl font-black text-white flex items-center gap-3 shadow-md border-l-4 border-l-amber-400 whitespace-normal break-words">
+                        <span class="w-8 h-8 lg:w-9 lg:h-9 rounded-lg border-2 border-amber-400 flex items-center justify-center shrink-0 text-sm lg:text-base text-amber-300 font-game bg-slate-900 font-black">${String.fromCharCode(65 + idx)}</span>
+                        <span class="leading-snug font-black text-slate-100 flex-1 whitespace-normal break-words">${opt}</span>
+                    </button>
+                `;
+            });
+
+            const levelBadgeColors = {
+                easy: 'text-emerald-300',
+                medium: 'text-amber-300',
+                hard: 'text-red-300'
+            };
+
+            container.innerHTML = `
+                <div class="flex-1 bg-slate-950 px-3.5 py-2.5 rounded-xl border-2 border-slate-700 flex flex-col justify-center min-w-0">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="text-xs sm:text-sm font-black tracking-wider text-amber-400 uppercase">Question ${group.index + 1} of 3</span>
+                        <span class="text-xs sm:text-sm font-extrabold uppercase ${levelBadgeColors[group.level]}">${getLevelLabel(group.level)}</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl lg:text-2xl font-black text-white leading-snug whitespace-normal break-words">${qData.question}</h3>
+                </div>
+                <div class="w-full lg:w-[54%] shrink-0 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    ${optionsHTML}
+                </div>
+            `;
+        } catch (err) {
+            // Safe render guard
+        }
+    }
+
+    function checkAnswer(groupId, selectedIdx) {
+        try {
+            const group = gameState[groupId];
+            const questions = lessonQuestionBank[groupId][group.level];
+            if (!group || !questions || group.index >= questions.length || !group.currentShuffled) return;
+
+            const currentQ = group.currentShuffled.data;
+            const groupCard = document.getElementById(`group-${groupId}`);
+            const feedbackContainer = document.getElementById(`feedback-${groupId}`);
+
+            if (selectedIdx === currentQ.answer) {
+                group.score += 10;
+                group.bridgeProgress += 1;
+                group.correctCount += 1;
+                const scoreEl = document.getElementById(`score-${groupId}`);
+                if (scoreEl) scoreEl.innerText = group.score;
+
+                playBuildSound();
+                playClapSound();
+                triggerConfetti({ particleCount: 35, spread: 60, colors: ['#dc2626', '#ffffff', '#16a34a', '#fbbf24'] });
+
+                if (feedbackContainer) {
+                    feedbackContainer.innerHTML = `
+                        <div class="flex flex-wrap items-center justify-center gap-2.5 animate-star z-30 bg-emerald-950/95 px-5 py-2.5 rounded-xl border-2 border-amber-400 shadow-2xl backdrop-blur-md max-w-[95%]">
+                            <span class="font-game text-lg lg:text-xl text-emerald-300">BRIDGE PIECE ADDED! 🌉</span>
+                            <span class="text-base lg:text-lg text-amber-300 font-extrabold">+10 STARS</span>
+                        </div>
+                    `;
+                }
+
+                setTimeout(() => {
+                    if (feedbackContainer) feedbackContainer.innerHTML = '';
+                    group.index += 1;
+
+                    if (group.index >= 3 && !group.finishTime) {
+                        group.finishTime = Date.now();
+                        if (!finishOrder.includes(groupId)) finishOrder.push(groupId);
+                        updateRankBadge(groupId);
+                    }
+
+                    renderQuestion(groupId);
+                    checkAllFinished();
+                }, 1050);
+
+            } else {
+                group.wrongCount += 1;
+                playSadSound();
+                if (groupCard) {
+                    groupCard.classList.add('shake-element');
+                    setTimeout(() => groupCard.classList.remove('shake-element'), 400);
+                }
+
+                if (feedbackContainer) {
+                    feedbackContainer.innerHTML = `
+                        <div class="flex items-center gap-3 animate-bounce z-30 bg-red-950/95 px-5 py-2.5 rounded-xl border-2 border-red-400 backdrop-blur-md shadow-2xl max-w-[95%]">
+                            <span class="text-3xl shrink-0">😢</span>
+                            <div class="text-left">
+                                <span class="font-game text-base lg:text-lg text-red-300 block leading-tight">NOT QUITE! KEEP GOING!</span>
+                                <p class="text-sm lg:text-base text-slate-100 font-bold mt-0.5 leading-snug">${currentQ.hint || 'Read the science text carefully!'}</p>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                setTimeout(() => {
+                    if (feedbackContainer) feedbackContainer.innerHTML = '';
+                    group.index += 1;
+
+                    if (group.index >= 3 && !group.finishTime) {
+                        group.finishTime = Date.now();
+                        if (!finishOrder.includes(groupId)) finishOrder.push(groupId);
+                        updateRankBadge(groupId);
+                    }
+
+                    renderQuestion(groupId);
+                    checkAllFinished();
+                }, 1350);
+            }
+        } catch (err) {
+            // Safe answer handler
+        }
+    }
+
+    function updateRankBadge(groupId) {
+        const badge = document.getElementById(`rank-badge-${groupId}`);
+        if (!badge) return;
+        const pos = finishOrder.indexOf(groupId) + 1;
+        badge.classList.remove('hidden');
+        badge.innerText = `#${pos}`;
+    }
+
+    function checkAllFinished() {
+        const allDone = [1, 2, 3, 4].every(id => gameState[id].index >= 3);
+        if (allDone) {
+            setTimeout(() => {
+                showLeaderboardModal();
+            }, 600);
+        }
+    }
+
+    function showLeaderboardModal() {
+        const modal = document.getElementById('leaderboard-modal');
+        const podiumList = document.getElementById('podium-list');
+        if (!modal || !podiumList) return;
+
+        const sortedGroups = [1, 2, 3, 4].sort((a, b) => {
+            if (gameState[b].score !== gameState[a].score) {
+                return gameState[b].score - gameState[a].score;
+            }
+            const orderA = finishOrder.indexOf(a) !== -1 ? finishOrder.indexOf(a) : 99;
+            const orderB = finishOrder.indexOf(b) !== -1 ? finishOrder.indexOf(b) : 99;
+            return orderA - orderB;
+        });
+
+        const medals = ['🥇 1st Place', '🥈 2nd Place', '🥉 3rd Place', '🏁 4th Place'];
+        const groupColors = {
+            1: 'border-red-500 text-red-200 bg-red-950/50',
+            2: 'border-emerald-500 text-emerald-200 bg-emerald-950/50',
+            3: 'border-slate-300 text-slate-100 bg-slate-900/60',
+            4: 'border-amber-400 text-amber-200 bg-amber-950/50'
+        };
+
+        let html = '';
+        sortedGroups.forEach((gId, index) => {
+            const st = gameState[gId];
+            const medal = medals[index];
+            const colorClass = groupColors[gId];
+
+            html += `
+                <div class="flex items-center justify-between gap-2 border-2 ${colorClass} p-3 rounded-xl text-left shadow-md">
+                    <div class="flex items-center gap-3">
+                        <span class="font-game text-sm sm:text-base text-amber-300 shrink-0">${medal}</span>
+                        <div>
+                            <h4 class="font-game text-base">Group ${gId} <span class="text-xs font-sans font-bold opacity-90">(${getLevelLabel(st.level)})</span></h4>
+                            <p class="text-xs sm:text-sm font-bold opacity-95">${st.correctCount}/3 Right • ${st.wrongCount} Missed</p>
+                        </div>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <span class="font-game text-base text-amber-300">${st.score} Stars</span>
+                    </div>
+                </div>
+            `;
+        });
+
+        podiumList.innerHTML = html;
+
+        const winnerGroup = sortedGroups[0];
+        const noteEl = document.getElementById('teacher-note');
+        if (noteEl) {
+            noteEl.innerText =
+                `🎉 GREAT JOB! Group ${winnerGroup} (${getLevelLabel(gameState[winnerGroup].level)}) is in 1st place with ${gameState[winnerGroup].score} Stars (${gameState[winnerGroup].correctCount}/3 right answers)!`;
+        }
+
+        modal.classList.remove('hidden');
+        triggerConfetti({ particleCount: 80, spread: 80, origin: { y: 0.6 } });
+    }
+
+    function closeLeaderboardModal() {
+        const modal = document.getElementById('leaderboard-modal');
+        if (modal) modal.classList.add('hidden');
+    }
+
+    function restartGroup(groupId) {
+        if (!gameState[groupId]) return;
+        gameState[groupId].index = 0;
+        gameState[groupId].score = 0;
+        gameState[groupId].bridgeProgress = 0;
+        gameState[groupId].correctCount = 0;
+        gameState[groupId].wrongCount = 0;
+        gameState[groupId].finishTime = null;
+        gameState[groupId].currentShuffled = null;
+
+        finishOrder = finishOrder.filter(id => id !== groupId);
+        const scoreEl = document.getElementById(`score-${groupId}`);
+        const badgeEl = document.getElementById(`rank-badge-${groupId}`);
+        const feedbackEl = document.getElementById(`feedback-${groupId}`);
+        if (scoreEl) scoreEl.innerText = '0';
+        if (badgeEl) badgeEl.classList.add('hidden');
+        if (feedbackEl) feedbackEl.innerHTML = '';
+        renderQuestion(groupId);
+    }
+
+    function resetAllGames() {
+        finishOrder = [];
+        for (let i = 1; i <= 4; i++) restartGroup(i);
+    }
+
+    window.onload = function () {
+        for (let i = 1; i <= 4; i++) {
+            const selectEl = document.getElementById(`level-select-${i}`);
+            if (selectEl) selectEl.value = gameState[i].level;
+            renderQuestion(i);
+        }
+    };
+</script>
+</body>
+</html>
